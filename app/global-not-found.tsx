@@ -2,7 +2,7 @@ import "./globals.css";
 
 import type { Metadata } from "next";
 
-import { NotFoundTerminal } from "@/components/NotFoundTerminal";
+import { NotFoundTerminal } from "@/components/not-found-terminal";
 
 import { fontVariables } from "./fonts";
 

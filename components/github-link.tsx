@@ -1,3 +1,5 @@
+import { Icon } from "@/components/icon";
+import { RimButton } from "@/components/rim-button";
 import { formatStars, getStars } from "@/lib/github";
 import { REPO_URL } from "@/lib/site";
 
@@ -7,31 +9,22 @@ const GITHUB_PATH =
 export async function GithubLink({ label }: { label: string }) {
   const stars = await getStars();
   return (
-    <a
-      href={REPO_URL}
-      target="_blank"
-      rel="noopener"
-      aria-label={label}
-      title={label}
-      className="inline-flex h-[var(--btn-h)] cursor-pointer items-center gap-2 rounded-[var(--radius)] border border-[var(--tertiary)] bg-[var(--background)] px-3.5 text-[12px] font-medium whitespace-nowrap text-[var(--primary)] no-underline transition-[scale,border-color] duration-150 outline-none hover:border-[var(--secondary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)] active:scale-[0.97]"
-    >
+    <RimButton href={REPO_URL} aria-label={label} title={label}>
       <svg
         viewBox="0 0 24 24"
-        width={17}
-        height={17}
+        width={16}
+        height={16}
         fill="currentColor"
         aria-hidden="true"
       >
         <path d={GITHUB_PATH} />
       </svg>
       {stars !== null ? (
-        <span className="flex items-center gap-1 border-s border-[var(--tertiary)] ps-2 tabular-nums">
-          <span aria-hidden="true" className="text-[#e5a50a]">
-            ★
-          </span>
+        <span className="hub-rim-count">
+          <Icon name="star" size={13} />
           {formatStars(stars)}
         </span>
       ) : null}
-    </a>
+    </RimButton>
   );
 }

@@ -4,10 +4,9 @@ import { useEffect, useRef, useState } from "react";
 
 import type { Dictionary } from "@/data/i18n";
 import type { CategoryKey } from "@/data/libs";
+import { type LibItem, matchesTerm } from "@/lib/lib-filter";
 
-export type PaletteItem = { slug: string; name: string; url: string; host: string };
-
-export function Palette({
+export function LibPalette({
   dict,
   initialQuery,
   categories,
@@ -17,7 +16,7 @@ export function Palette({
   dict: Dictionary;
   initialQuery: string;
   categories: CategoryKey[];
-  items: (PaletteItem & { category: CategoryKey })[];
+  items: LibItem[];
   onClose: (query: string) => void;
 }) {
   const [query, setQuery] = useState(initialQuery);
@@ -26,10 +25,7 @@ export function Palette({
   const results = items.filter(
     (item) =>
       (!categories.length || categories.includes(item.category)) &&
-      (!term ||
-        item.name.toLowerCase().includes(term) ||
-        item.host.toLowerCase().includes(term) ||
-        dict.categories[item.category].toLowerCase().includes(term)),
+      matchesTerm(item, term, dict),
   );
   const input = useRef<HTMLInputElement>(null);
   const list = useRef<HTMLUListElement>(null);

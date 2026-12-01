@@ -1,7 +1,7 @@
 import { DropdownMenu as DropdownMenuPrimitive } from "radix-ui";
 import type { ComponentProps } from "react";
 
-import { Icon } from "@/components/Icon";
+import { Icon } from "@/components/icon";
 import { cn } from "@/lib/cn";
 import {
   MENU_GUTTER,

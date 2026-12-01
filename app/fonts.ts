@@ -14,6 +14,13 @@ const display = localFont({
   display: "swap",
 });
 
+const pixelifySans = localFont({
+  src: "./fonts/pixelify-sans.woff2",
+  weight: "400 700",
+  variable: "--font-pixelify-sans",
+  display: "swap",
+});
+
 const geistMono = localFont({
   src: "./fonts/geist-mono.woff2",
   weight: "100 900",
@@ -21,4 +28,4 @@ const geistMono = localFont({
   display: "swap",
 });
 
-export const fontVariables = `${generalSans.variable} ${display.variable} ${geistMono.variable}`;
+export const fontVariables = `${generalSans.variable} ${display.variable} ${pixelifySans.variable} ${geistMono.variable}`;

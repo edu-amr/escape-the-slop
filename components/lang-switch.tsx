@@ -5,8 +5,9 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "@/components/DropdownMenu";
-import { Icon } from "@/components/Icon";
+} from "@/components/dropdown-menu";
+import { Icon } from "@/components/icon";
+import { RimButton } from "@/components/rim-button";
 import type { Dictionary } from "@/data/i18n";
 import { HTML_LANG, type Locale, LOCALES, pathFor, SWITCH_LABEL } from "@/lib/site";
 
@@ -41,28 +42,11 @@ export function LangSwitch({ locale, dict }: { locale: Locale; dict: Dictionary 
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <button
-          type="button"
-          aria-label={`${dict.language}: ${NAME[locale]}`}
-          className="inline-flex h-[var(--btn-h)] cursor-pointer items-center gap-2 rounded-[var(--radius)] border border-[var(--tertiary)] bg-[var(--background)] px-3.5 text-[12px] font-medium whitespace-nowrap text-[var(--primary)] no-underline transition-[scale,border-color] duration-150 outline-none hover:border-[var(--secondary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)] active:scale-[0.97] data-[state=open]:border-[var(--secondary)]"
-        >
+        <RimButton aria-label={`${dict.language}: ${NAME[locale]}`}>
           <Flag locale={locale} />
           <span>{SWITCH_LABEL[locale]}</span>
-          <svg
-            viewBox="0 0 24 24"
-            width={14}
-            height={14}
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={2.5}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-            className="text-[var(--secondary)]"
-          >
-            <path d="m6 9 6 6 6-6" />
-          </svg>
-        </button>
+          <Icon name="chevron-down" size={14} />
+        </RimButton>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="min-w-48">
         {LOCALES.map((item) => (

@@ -1,4 +1,4 @@
-import { NotFoundTerminal } from "@/components/NotFoundTerminal";
+import { NotFoundTerminal } from "@/components/not-found-terminal";
 
 export default function NotFound() {
   return <NotFoundTerminal />;

@@ -6,6 +6,9 @@ export type Dictionary = {
   language: string;
   title: string;
   lede: string;
+  kicker: string;
+  explore: string;
+  searchCta: string;
   all: string;
   categories: Record<CategoryKey, string>;
   filter: string;
@@ -23,8 +26,6 @@ export type Dictionary = {
   close: string;
   hintNavigate: string;
   hintOpen: string;
-  footerTag: string;
-  footerFade: string;
   github: string;
   newTab: string;
   preview: string;
@@ -38,6 +39,9 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     language: "Idioma",
     title: "Escape the Slop",
     lede: "Tudo que você precisa para um front-end que não parece feito por IA. Componentes, animações, ícones, ilustrações e mais: bibliotecas com personalidade, sem gradiente roxo e sem card igual a todos os outros.",
+    kicker: "recursos curados",
+    explore: "Explorar bibliotecas",
+    searchCta: "Buscar",
     all: "Todas",
     categories: {
       components: "Componentes",
@@ -63,8 +67,6 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     close: "Fechar",
     hintNavigate: "navegar",
     hintOpen: "abrir",
-    footerTag: "Para todas as bibliotecas com personalidade",
-    footerFade: " — esperando para serem encontradas!",
     github: "Ver o código no GitHub",
     newTab: "abre em nova aba",
     preview: "Prévia do site",
@@ -90,6 +92,9 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     language: "Language",
     title: "Escape the Slop",
     lede: "Everything you need for a front-end that doesn't look made by AI. Components, animations, icons, illustrations and more: libraries with personality, no purple gradients and no cookie-cutter cards.",
+    kicker: "curated resources",
+    explore: "Explore libraries",
+    searchCta: "Search",
     all: "All",
     categories: {
       components: "Components",
@@ -115,8 +120,6 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     close: "Close",
     hintNavigate: "navigate",
     hintOpen: "open",
-    footerTag: "For all the libraries with personality",
-    footerFade: " — just waiting to be found!",
     github: "View the code on GitHub",
     newTab: "opens in a new tab",
     preview: "Preview of the site",
@@ -142,6 +145,9 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     language: "Langue",
     title: "Escape the Slop",
     lede: "Tout ce qu'il faut pour un front-end qui n'a pas l'air fait par l'IA. Composants, animations, icônes, illustrations et plus : des bibliothèques pleines de personnalité, sans dégradé violet et sans carte identique aux autres.",
+    kicker: "ressources choisies",
+    explore: "Explorer les bibliothèques",
+    searchCta: "Rechercher",
     all: "Toutes",
     categories: {
       components: "Composants",
@@ -167,8 +173,6 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     close: "Fermer",
     hintNavigate: "naviguer",
     hintOpen: "ouvrir",
-    footerTag: "Pour toutes les bibliothèques avec du caractère",
-    footerFade: " — qui n’attendent qu’à être trouvées !",
     github: "Voir le code sur GitHub",
     newTab: "s'ouvre dans un nouvel onglet",
     preview: "Aperçu du site",
@@ -194,6 +198,9 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     language: "Idioma",
     title: "Escape the Slop",
     lede: "Todo lo que necesitas para un front-end que no parece hecho por IA. Componentes, animaciones, iconos, ilustraciones y más: bibliotecas con personalidad, sin degradados morados y sin tarjetas iguales a todas las demás.",
+    kicker: "recursos curados",
+    explore: "Explorar bibliotecas",
+    searchCta: "Buscar",
     all: "Todas",
     categories: {
       components: "Componentes",
@@ -219,8 +226,6 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     close: "Cerrar",
     hintNavigate: "navegar",
     hintOpen: "abrir",
-    footerTag: "Para todas las bibliotecas con personalidad",
-    footerFade: " — ¡esperando a ser encontradas!",
     github: "Ver el código en GitHub",
     newTab: "se abre en una pestaña nueva",
     preview: "Vista previa del sitio",

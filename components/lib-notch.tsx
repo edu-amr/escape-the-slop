@@ -19,7 +19,13 @@ export function LibNotch({
   const [away, setAway] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setAway(window.scrollY > 520);
+    const onScroll = () => {
+      const footer = document.querySelector(".hub-footer");
+      const covered = footer
+        ? footer.getBoundingClientRect().top < window.innerHeight - 40
+        : false;
+      setAway(window.scrollY > 520 && !covered);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -38,7 +44,7 @@ export function LibNotch({
       </output>
       <i aria-hidden="true" />
       <button type="button" onClick={onSearch} aria-keyshortcuts="Meta+K Control+K">
-        <Icon name="search" size={15} />
+        <Icon name="lightning" size={15} />
         {label}
         <KeyChip>⌘K</KeyChip>
       </button>

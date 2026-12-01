@@ -17,8 +17,8 @@ for (const lib of LIBS) {
   try {
     const url = new URL(lib.url);
     if (url.protocol !== "https:") errors.push(`${lib.slug}: a URL deve usar https`);
-    const key = url.host.replace(/^www\./, "");
-    if (urls.has(key)) errors.push(`${lib.slug}: domínio duplicado (${key})`);
+    const key = url.host.replace(/^www\./, "") + url.pathname.replace(/\/$/, "");
+    if (urls.has(key)) errors.push(`${lib.slug}: endereço duplicado (${key})`);
     urls.add(key);
   } catch {
     errors.push(`${lib.slug}: URL inválida (${lib.url})`);

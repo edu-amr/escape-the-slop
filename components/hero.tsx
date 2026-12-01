@@ -3,10 +3,9 @@ import Image from "next/image";
 import { DitherButton } from "@/components/dither-button";
 import { GithubLink } from "@/components/github-link";
 import { LangSwitch } from "@/components/lang-switch";
+import { RimButton } from "@/components/rim-button";
 import { SearchTrigger } from "@/components/search-trigger";
-import { StatusDot } from "@/components/status-dot";
 import type { Dictionary } from "@/data/i18n";
-import { LIBS } from "@/data/libs";
 import { AUTHOR, type Locale, REPO_URL } from "@/lib/site";
 
 export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
@@ -32,20 +31,12 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
           <div className="hub-hero-actions">
             <GithubLink label={dict.github} />
             <LangSwitch locale={locale} dict={dict} />
-            <DitherButton
-              quiet
-              arrow={false}
-              href={`${REPO_URL}/issues/new`}
-              className="hub-submit"
-            >
+            <RimButton href={`${REPO_URL}/issues/new`} className="hub-submit">
               {dict.submit}
-            </DitherButton>
+            </RimButton>
           </div>
         </header>
         <div className="hub-hero-body">
-          <StatusDot className="hub-kicker">
-            <b>{LIBS.length}</b> {dict.kicker}
-          </StatusDot>
           <h1>{dict.title}</h1>
           <p className="hub-lede">{dict.lede}</p>
           <div className="hub-hero-cta">

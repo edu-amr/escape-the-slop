@@ -996,6 +996,49 @@ export const LIBS: Lib[] = [
     url: "https://iconinspo.com/",
     category: "inspiration",
   },
+  {
+    slug: "designs-here",
+    name: "designs.here",
+    url: "https://designs.here/",
+    category: "components",
+  },
+  {
+    slug: "watermelon-ui",
+    name: "Watermelon UI",
+    url: "https://ui.watermelon.sh/",
+    category: "components",
+  },
+  {
+    slug: "motionsites",
+    name: "MotionSites",
+    url: "https://motionsites.ai/",
+    category: "blocks",
+  },
+  {
+    slug: "animate-ui",
+    name: "Animate UI",
+    url: "https://animate-ui.com/",
+    category: "animations",
+    wait: 7000,
+  },
+  {
+    slug: "breeze-ui",
+    name: "Breeze UI",
+    url: "https://www.breezeui.com/",
+    category: "components",
+  },
+  {
+    slug: "libraries-dev",
+    name: "Libraries.dev",
+    url: "https://libraries.dev/",
+    category: "resources",
+  },
+  {
+    slug: "motionin",
+    name: "Motion",
+    url: "https://motionin.design/",
+    category: "blocks",
+  },
 ];
 
 export const CATEGORY_KEYS: CategoryKey[] = [

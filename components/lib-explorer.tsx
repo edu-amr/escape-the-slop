@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 
+import { LibNotch } from "@/components/lib-notch";
 import { LibPalette } from "@/components/lib-palette";
 import { LibToolbar, type Order } from "@/components/lib-toolbar";
 import type { Dictionary } from "@/data/i18n";
@@ -116,6 +117,12 @@ export function LibExplorer({
           </button>
         </div>
       )}
+      <LibNotch
+        shown={visible.length}
+        total={items.length}
+        label={dict.searchCta}
+        onSearch={() => setOpen(true)}
+      />
       {open ? (
         <LibPalette
           dict={dict}

@@ -1,3 +1,4 @@
+import { Archivo } from "next/font/google";
 import localFont from "next/font/local";
 
 const generalSans = localFont({
@@ -7,9 +8,10 @@ const generalSans = localFont({
   display: "swap",
 });
 
-const display = localFont({
-  src: "./fonts/plaza.woff2",
-  weight: "100 900",
+const display = Archivo({
+  subsets: ["latin"],
+  axes: ["wdth"],
+  weight: "variable",
   variable: "--font-display",
   display: "swap",
 });

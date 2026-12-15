@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 
-import { OG_SIZE, ogImage } from "@/lib/og";
+import { ogImage } from "@/lib/og";
+import { OG_SIZE } from "@/lib/share";
 import { isLocale, LOCALES } from "@/lib/site";
 
 export const size = OG_SIZE;

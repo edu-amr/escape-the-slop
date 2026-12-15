@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { DICTIONARIES } from "@/data/i18n";
+import { shareImages } from "@/lib/share";
 import {
   AUTHOR,
   HTML_LANG,
@@ -13,6 +14,7 @@ import {
 } from "@/lib/site";
 
 export function buildMetadata(locale: Locale): Metadata {
+  const images = shareImages(locale);
   const dict = DICTIONARIES[locale];
   const languages = Object.fromEntries([
     ...LOCALES.map((item) => [HTML_LANG[item], urlFor(item)]),
@@ -30,6 +32,7 @@ export function buildMetadata(locale: Locale): Metadata {
     category: "technology",
     alternates: { canonical: urlFor(locale), languages },
     openGraph: {
+      images: [images.og, images.square],
       type: "website",
       siteName: SITE_NAME,
       title: dict.seo.title,
@@ -41,6 +44,7 @@ export function buildMetadata(locale: Locale): Metadata {
       ),
     },
     twitter: {
+      images: [images.twitter],
       card: "summary_large_image",
       title: dict.seo.title,
       description: dict.seo.description,

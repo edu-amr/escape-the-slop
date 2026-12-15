@@ -32,6 +32,7 @@ export type Dictionary = {
   madeBy: string;
   preview: string;
   noPreview: string;
+  share: { headline: string; subtitle: string };
   seo: { title: string; description: string; keywords: string[] };
 };
 
@@ -75,19 +76,22 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     madeBy: "por",
     preview: "Prévia do site",
     noPreview: "Sem prévia",
+    share: {
+      headline: "UI sem cara de IA",
+      subtitle: "Bibliotecas de UI para React e Tailwind com personalidade.",
+    },
     seo: {
       title: "Escape the Slop — Bibliotecas de UI sem cara de IA",
       description:
-        "Curadoria de bibliotecas de UI para React e Tailwind com personalidade: componentes, blocos, animações, gráficos, ícones e ilustrações para fugir do visual genérico de IA.",
+        "Curadoria de bibliotecas de UI para React e Tailwind. Encontre componentes, ícones e animações com personalidade para fugir do visual genérico de IA.",
       keywords: [
         "bibliotecas de UI",
         "componentes React",
         "Tailwind CSS",
         "shadcn/ui",
-        "design system",
+        "bibliotecas de componentes",
         "animações React",
         "ícones SVG",
-        "UI sem cara de IA",
       ],
     },
   },
@@ -130,19 +134,22 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     madeBy: "by",
     preview: "Preview of the site",
     noPreview: "No preview",
+    share: {
+      headline: "UI with personality",
+      subtitle: "React and Tailwind UI libraries without the generic AI look.",
+    },
     seo: {
-      title: "Escape the Slop — UI libraries that don't look like AI",
+      title: "Escape the Slop — React and Tailwind UI with personality",
       description:
-        "A curated list of React and Tailwind UI libraries with real personality: components, blocks, animations, charts, icons and illustrations to escape the generic AI look.",
+        "Explore a curated selection of UI libraries for React and Tailwind. Find components, icons and animations with personality, free of the generic AI look.",
       keywords: [
         "UI libraries",
         "React components",
         "Tailwind CSS",
         "shadcn/ui",
-        "design system",
+        "UI component libraries",
         "React animations",
         "SVG icons",
-        "anti AI slop UI",
       ],
     },
   },
@@ -185,19 +192,22 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     madeBy: "par",
     preview: "Aperçu du site",
     noPreview: "Pas d'aperçu",
+    share: {
+      headline: "Des UI de caractère",
+      subtitle: "Des bibliothèques React et Tailwind sans le style générique de l’IA.",
+    },
     seo: {
-      title: "Escape the Slop — Des bibliothèques d'UI sans look IA",
+      title: "Escape the Slop — Des bibliothèques UI de caractère",
       description:
-        "Une sélection de bibliothèques d'UI React et Tailwind pleines de personnalité : composants, blocs, animations, graphiques, icônes et illustrations pour échapper à l'esthétique générique de l'IA.",
+        "Découvrez une sélection de bibliothèques UI pour React et Tailwind. Des composants, icônes et animations de caractère, loin du style générique de l’IA.",
       keywords: [
         "bibliothèques d'UI",
         "composants React",
         "Tailwind CSS",
         "shadcn/ui",
-        "design system",
+        "bibliothèques de composants",
         "animations React",
         "icônes SVG",
-        "UI sans look IA",
       ],
     },
   },
@@ -240,19 +250,23 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     madeBy: "por",
     preview: "Vista previa del sitio",
     noPreview: "Sin vista previa",
+    share: {
+      headline: "UI con personalidad",
+      subtitle:
+        "Bibliotecas de UI para React y Tailwind sin el estilo genérico de la IA.",
+    },
     seo: {
-      title: "Escape the Slop — Bibliotecas de UI sin aspecto de IA",
+      title: "Escape the Slop — Bibliotecas de UI con personalidad",
       description:
-        "Una selección de bibliotecas de UI para React y Tailwind con personalidad: componentes, bloques, animaciones, gráficos, iconos e ilustraciones para escapar del aspecto genérico de la IA.",
+        "Explora una selección de bibliotecas de UI para React y Tailwind. Componentes, iconos y animaciones con personalidad, sin el estilo genérico de la IA.",
       keywords: [
         "bibliotecas de UI",
         "componentes React",
         "Tailwind CSS",
         "shadcn/ui",
-        "design system",
+        "bibliotecas de componentes",
         "animaciones React",
         "iconos SVG",
-        "UI sin aspecto de IA",
       ],
     },
   },

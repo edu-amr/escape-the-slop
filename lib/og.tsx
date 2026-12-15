@@ -4,159 +4,77 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
 import { DICTIONARIES } from "@/data/i18n";
-import { LIBS } from "@/data/libs";
-import { type Locale, SITE_NAME } from "@/lib/site";
+import { OG_SIZE, SQUARE_SIZE } from "@/lib/share";
+import { AUTHOR, type Locale, SITE_NAME } from "@/lib/site";
 
-export const OG_SIZE = { width: 1200, height: 630 };
-
-const read = (file: string) => readFile(join(process.cwd(), "lib", file));
-
-export async function ogImage(locale: Locale) {
-  const dict = DICTIONARIES[locale];
-  const [bg, font, dog] = await Promise.all([
-    read("og-bg.jpg"),
-    read("plaza-og.ttf"),
-    read("riivo-dog.png"),
+export async function ogImage(locale: Locale, size = OG_SIZE) {
+  const { headline, subtitle } = DICTIONARIES[locale].share;
+  const square = size.height === SQUARE_SIZE.height;
+  const [bg, font, mascot] = await Promise.all([
+    readFile(join(process.cwd(), "lib/og-lagoon.jpg")),
+    readFile(join(process.cwd(), "app/fonts/archivo.ttf")),
+    readFile(join(process.cwd(), "public/riivo-mascot.png")),
   ]);
-  const line = "rgba(255,255,255,0.22)";
+
   return new ImageResponse(
     <div
       style={{
-        width: "100%",
-        height: "100%",
         display: "flex",
-        position: "relative",
+        flexDirection: "column",
+        justifyContent: "space-between",
+        ...size,
+        padding: square ? "88px 80px 112px" : "58px 72px 66px",
+        backgroundColor: "#141414",
+        backgroundImage: `url(data:image/jpeg;base64,${bg.toString("base64")})`,
+        backgroundSize: "100% 100%",
         color: "#fff",
-        fontFamily: "Plaza",
+        fontFamily: "Archivo",
       }}
     >
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={`data:image/jpeg;base64,${bg.toString("base64")}`}
-        alt=""
-        width={1200}
-        height={630}
-        style={{
-          position: "absolute",
-          top: 0,
-          left: 0,
-          width: 1200,
-          height: 630,
-          objectFit: "cover",
-        }}
-      />
-      <div
-        style={{
-          position: "absolute",
-          top: 0,
-          left: 0,
-          width: 1200,
-          height: 630,
-          background:
-            "linear-gradient(to top, rgba(26,20,19,0.9), rgba(26,20,19,0.5) 50%, rgba(26,20,19,0.1))",
-        }}
-      />
-      {[400, 800].map((left) => (
-        <div
-          key={left}
-          style={{
-            position: "absolute",
-            top: 0,
-            bottom: 0,
-            left,
-            width: 1,
-            background: line,
-          }}
+      <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={`data:image/png;base64,${mascot.toString("base64")}`}
+          alt=""
+          width={88}
+          height={61}
         />
-      ))}
-      <div
-        style={{
-          position: "absolute",
-          top: 0,
-          bottom: 0,
-          left: 56,
-          right: 56,
-          borderLeft: `1px solid ${line}`,
-          borderRight: `1px solid ${line}`,
-        }}
-      />
-      <div
-        style={{
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-          width: "100%",
-          height: "100%",
-          padding: "52px 96px 56px",
-        }}
-      >
         <div
           style={{
             display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
+            flexDirection: "column",
+            fontSize: 32,
+            letterSpacing: -1,
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 26 }}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={`data:image/png;base64,${dog.toString("base64")}`}
-              alt=""
-              width={44}
-              height={44}
-            />
-            <span style={{ fontFamily: "sans-serif", fontSize: 26, opacity: 0.9 }}>
-              by riivo
-            </span>
-          </div>
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: 12,
-              padding: "10px 18px",
-              border: "1px solid rgba(255,255,255,0.5)",
-              borderRadius: 10,
-              fontFamily: "sans-serif",
-              fontSize: 24,
-              letterSpacing: 2,
-              textTransform: "uppercase",
-            }}
-          >
-            <div style={{ width: 12, height: 12, background: "#e48c82" }} />
-            <span style={{ color: "#e48c82" }}>{LIBS.length}</span>
-            <span>{dict.kicker}</span>
-          </div>
+          <span>{SITE_NAME}</span>
+          <span style={{ fontSize: 24, color: "#bdd5dc" }}>by {AUTHOR.name}</span>
         </div>
-        <div style={{ display: "flex", flexDirection: "column", gap: 26 }}>
-          <div
-            style={{
-              fontSize: 138,
-              fontWeight: 800,
-              lineHeight: 0.92,
-              letterSpacing: -6,
-              maxWidth: 940,
-            }}
-          >
-            {SITE_NAME}
-          </div>
-          <div
-            style={{
-              fontFamily: "sans-serif",
-              fontSize: 30,
-              lineHeight: 1.35,
-              maxWidth: 880,
-              opacity: 0.92,
-            }}
-          >
-            {`${dict.lede.split(". ")[0].replace(/\.$/, "")}.`}
-          </div>
+      </div>
+      <div style={{ display: "flex", flexDirection: "column", gap: square ? 48 : 28 }}>
+        <div
+          style={{
+            fontSize: square ? 152 : 106,
+            letterSpacing: "-0.045em",
+            lineHeight: 1,
+            maxWidth: square ? (locale === "pt-br" ? 720 : 930) : 1056,
+          }}
+        >
+          {headline}
+        </div>
+        <div
+          style={{
+            fontSize: square ? 52 : 38,
+            letterSpacing: "-0.015em",
+            lineHeight: 1.2,
+            maxWidth: square ? 960 : 740,
+            color: "#e9fff8",
+          }}
+        >
+          {subtitle}
         </div>
       </div>
     </div>,
-    {
-      ...OG_SIZE,
-      fonts: [{ name: "Plaza", data: font, weight: 800, style: "normal" }],
-    },
+    { ...size, fonts: [{ name: "Archivo", data: font, style: "normal" }] },
   );
 }

@@ -1,4 +1,5 @@
-import { OG_SIZE, ogImage } from "@/lib/og";
+import { ogImage } from "@/lib/og";
+import { OG_SIZE } from "@/lib/share";
 
 export const size = OG_SIZE;
 export const contentType = "image/png";

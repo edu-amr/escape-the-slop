@@ -1,5 +1,6 @@
 import { DICTIONARIES } from "@/data/i18n";
 import { LIBS } from "@/data/libs";
+import { shareImages } from "@/lib/share";
 import {
   AUTHOR,
   HTML_LANG,
@@ -11,6 +12,7 @@ import {
 } from "@/lib/site";
 
 export function structuredData(locale: Locale) {
+  const images = shareImages(locale);
   const dict = DICTIONARIES[locale];
   const url = urlFor(locale);
   return {
@@ -47,9 +49,10 @@ export function structuredData(locale: Locale) {
         isPartOf: { "@id": `${SITE_URL}/#website` },
         primaryImageOfPage: {
           "@type": "ImageObject",
-          url: `${url.replace(/\/$/, "")}/opengraph-image`,
-          width: 1200,
-          height: 630,
+          url: images.og.url,
+          width: images.og.width,
+          height: images.og.height,
+          caption: images.og.alt,
         },
         keywords: dict.seo.keywords.join(", "),
         about: dict.seo.keywords.slice(0, 4).map((name) => ({ "@type": "Thing", name })),

@@ -1,17 +1,16 @@
-import { Archivo, PT_Mono } from "next/font/google";
 import localFont from "next/font/local";
 
 /** Archivo: títulos (500) e texto corrido (400), como no sistema de referência. */
-const sans = Archivo({
-  subsets: ["latin"],
-  weight: "variable",
+const sans = localFont({
+  src: "./fonts/archivo.woff2",
+  weight: "100 900",
   variable: "--font-sans-brand",
   display: "swap",
 });
 
 /** PT Mono: rótulos, contadores, atalhos e dados. */
-const mono = PT_Mono({
-  subsets: ["latin"],
+const mono = localFont({
+  src: "./fonts/pt-mono.woff2",
   weight: "400",
   variable: "--font-mono-brand",
   display: "swap",

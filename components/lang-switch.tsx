@@ -1,5 +1,6 @@
 "use client";
 
+import { Button } from "@/components/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -7,7 +8,6 @@ import {
   DropdownMenuTrigger,
 } from "@/components/dropdown-menu";
 import { Icon } from "@/components/icon";
-import { RimButton } from "@/components/rim-button";
 import type { Dictionary } from "@/data/i18n";
 import { HTML_LANG, type Locale, LOCALES, pathFor, SWITCH_LABEL } from "@/lib/site";
 
@@ -42,11 +42,15 @@ export function LangSwitch({ locale, dict }: { locale: Locale; dict: Dictionary 
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <RimButton aria-label={`${dict.language}: ${NAME[locale]}`}>
+        <Button
+          variant="glass"
+          size="lg"
+          aria-label={`${dict.language}: ${NAME[locale]}`}
+        >
           <Flag locale={locale} />
           <span>{SWITCH_LABEL[locale]}</span>
           <Icon name="chevron-down" size={14} />
-        </RimButton>
+        </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="min-w-48">
         {LOCALES.map((item) => (

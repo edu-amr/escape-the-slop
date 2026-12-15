@@ -1,6 +1,14 @@
 import { DICTIONARIES } from "@/data/i18n";
 import { LIBS } from "@/data/libs";
-import { AUTHOR, HTML_LANG, type Locale, SITE_NAME, SITE_URL, urlFor } from "@/lib/site";
+import {
+  AUTHOR,
+  HTML_LANG,
+  type Locale,
+  REPO_URL,
+  SITE_NAME,
+  SITE_URL,
+  urlFor,
+} from "@/lib/site";
 
 export function structuredData(locale: Locale) {
   const dict = DICTIONARIES[locale];
@@ -16,13 +24,19 @@ export function structuredData(locale: Locale) {
         inLanguage: HTML_LANG[locale],
         description: dict.seo.description,
         publisher: { "@id": `${SITE_URL}/#publisher` },
+        isAccessibleForFree: true,
+        codeRepository: REPO_URL,
       },
       {
         "@type": "Organization",
         "@id": `${SITE_URL}/#publisher`,
         name: AUTHOR.name,
         url: AUTHOR.url,
-        logo: `${SITE_URL}/riivo-dog.webp`,
+        sameAs: [REPO_URL],
+        logo: {
+          "@type": "ImageObject",
+          url: `${SITE_URL}/riivo-dog.webp`,
+        },
       },
       {
         "@type": "CollectionPage",
@@ -31,7 +45,14 @@ export function structuredData(locale: Locale) {
         url,
         inLanguage: HTML_LANG[locale],
         isPartOf: { "@id": `${SITE_URL}/#website` },
-        primaryImageOfPage: `${url.replace(/\/$/, "")}/opengraph-image`,
+        primaryImageOfPage: {
+          "@type": "ImageObject",
+          url: `${url.replace(/\/$/, "")}/opengraph-image`,
+          width: 1200,
+          height: 630,
+        },
+        keywords: dict.seo.keywords.join(", "),
+        about: dict.seo.keywords.slice(0, 4).map((name) => ({ "@type": "Thing", name })),
         mainEntity: {
           "@type": "ItemList",
           numberOfItems: LIBS.length,

@@ -25,8 +25,8 @@ export function SegmentedControl<T extends string>({
       const picked = element.querySelector<HTMLElement>('[aria-checked="true"]');
       if (!picked) return;
       element.toggleAttribute("data-still", !animate);
-      element.style.setProperty("--dh-seg-left", `${picked.offsetLeft}px`);
-      element.style.setProperty("--dh-seg-width", `${picked.offsetWidth}px`);
+      element.style.setProperty("--seg-left", `${picked.offsetLeft}px`);
+      element.style.setProperty("--seg-width", `${picked.offsetWidth}px`);
       element.setAttribute("data-ready", "");
     };
     place(!first.current);
@@ -37,7 +37,7 @@ export function SegmentedControl<T extends string>({
   }, [value]);
 
   return (
-    <div className="dh-seg" role="radiogroup" aria-label={label} ref={group}>
+    <div className="g-seg" role="radiogroup" aria-label={label} ref={group}>
       {options.map((option) => (
         <button
           key={option.value}

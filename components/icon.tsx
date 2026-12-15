@@ -3,54 +3,44 @@ import "../styles/icon.css";
 import type { CSSProperties } from "react";
 
 import { cn } from "../lib/cn";
-import { SOLAR_ICONS } from "./icons/icon-table";
+import { SOLAR_LINEAR } from "./icons/solar-linear";
 
-/** The app's named icons. Names stay stable so callers and stored ids never change. */
-export const ICONS = SOLAR_ICONS;
-
-export type IconName = keyof typeof ICONS;
-
-export const ICON_SIZE = {
-  xs: 10,
-  sm: 12,
-  base: 14,
-  lg: 16,
-  xl: 20,
-  "2xl": 24,
-} as const;
+export type IconName = keyof typeof SOLAR_LINEAR;
 
 type Props = {
   name: IconName;
-  size?: number | keyof typeof ICON_SIZE;
-  variant?: "outline" | "filled";
+  size?: number;
   className?: string;
   style?: CSSProperties;
   title?: string;
   "aria-label"?: string;
 };
 
+/** Ícones Solar, estilo linear (traço 1.5, pontas arredondadas). */
 export function Icon({
   name,
   size = 16,
-  variant: _variant = "outline",
   className,
   style,
   title,
   "aria-label": label,
 }: Props) {
-  const Glyph = ICONS[name];
-  const px = typeof size === "number" ? size : ICON_SIZE[size];
   return (
-    <Glyph
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      width={size}
+      height={size}
+      fill="none"
       className={cn("ui-icon", className)}
       data-icon-name={name}
-      size={px}
       style={style}
       role={label ? "img" : undefined}
       aria-label={label}
       aria-hidden={label ? undefined : true}
     >
       {title ? <title>{title}</title> : null}
-    </Glyph>
+      <g dangerouslySetInnerHTML={{ __html: SOLAR_LINEAR[name] }} />
+    </svg>
   );
 }

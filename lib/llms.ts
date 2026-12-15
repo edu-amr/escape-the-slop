@@ -1,6 +1,6 @@
 import { DICTIONARIES } from "@/data/i18n";
 import { CATEGORY_KEYS, LIBS } from "@/data/libs";
-import { AUTHOR, LOCALES, SITE_NAME, SITE_URL, urlFor } from "@/lib/site";
+import { AUTHOR, LOCALES, REPO_URL, SITE_NAME, SITE_URL, urlFor } from "@/lib/site";
 
 export function buildLlmsTxt() {
   const dict = DICTIONARIES.en;
@@ -9,7 +9,9 @@ export function buildLlmsTxt() {
     "",
     `> ${dict.seo.description}`,
     "",
-    `Maintained by [${AUTHOR.name}](${AUTHOR.url}). Open source, community-curated.`,
+    `Maintained by [${AUTHOR.name}](${AUTHOR.url}). Open source, community-curated. Source: ${REPO_URL}`,
+    "",
+    `${LIBS.length} libraries in ${CATEGORY_KEYS.length} categories. Each link points to the library's own site.`,
     "",
     "## Pages",
     "",

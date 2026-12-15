@@ -37,8 +37,8 @@ function Chip({
   icon: IconName;
 }) {
   return (
-    <button type="button" aria-pressed={active} onClick={onClick} className="hub-chip">
-      <Icon name={icon} size={16} />
+    <button type="button" aria-pressed={active} onClick={onClick} className="g-chip">
+      <Icon name={icon} size={14} />
       {label}
       <span>{count}</span>
     </button>
@@ -63,7 +63,7 @@ export function LibToolbar({
   };
   const rail = useRef<HTMLDivElement>(null);
   const follow = (event: PointerEvent<HTMLElement>) => {
-    const chip = (event.target as HTMLElement).closest<HTMLElement>(".hub-chip");
+    const chip = (event.target as HTMLElement).closest<HTMLElement>(".g-chip");
     const box = rail.current;
     if (!chip || !box) return;
     box.style.setProperty("--hx", `${chip.offsetLeft}px`);
@@ -72,27 +72,33 @@ export function LibToolbar({
   };
   const all = Object.values(counts).reduce((sum, value) => sum + value, 0);
   return (
-    <div className="hub-toolbar">
-      <SegmentedControl
-        label={dict.latest}
-        value={order}
-        onChange={onOrder}
-        options={ORDERS.map((value) => ({
-          value,
-          label: labels[value],
-          icon: value === "shuffle" ? <Icon name="shuffle" size={14} /> : undefined,
-        }))}
-      />
+    <div className="g-toolbar">
+      <div className="g-head">
+        <h2 className="g-head-title">{dict.explore}</h2>
+        <SegmentedControl
+          label={dict.latest}
+          value={order}
+          onChange={onOrder}
+          options={ORDERS.map((value) => ({
+            value,
+            label: labels[value],
+            icon: value === "shuffle" ? <Icon name="shuffle" size={14} /> : undefined,
+          }))}
+        />
+        <span className="g-count" aria-hidden="true">
+          {shown}/{total}
+        </span>
+      </div>
       <div
         ref={rail}
         role="group"
         aria-label={dict.filter}
-        className="hub-chips"
+        className="g-chips"
         data-lenis-prevent-wheel
         onPointerOver={follow}
         onPointerLeave={() => rail.current?.removeAttribute("data-follow")}
       >
-        <i className="hub-chips-pill" aria-hidden="true" />
+        <i className="g-chips-pill" aria-hidden="true" />
         <Chip
           active={categories.length === 0}
           onClick={onAll}
@@ -111,9 +117,6 @@ export function LibToolbar({
           />
         ))}
       </div>
-      <span className="hub-count">
-        {shown}/{total}
-      </span>
     </div>
   );
 }

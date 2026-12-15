@@ -1039,6 +1039,84 @@ export const LIBS: Lib[] = [
     url: "https://motionin.design/",
     category: "blocks",
   },
+  {
+    slug: "myui",
+    name: "MyUI",
+    url: "https://myuiclub.com/",
+    category: "components",
+  },
+  {
+    slug: "velox-themes",
+    name: "Velox Themes",
+    url: "https://veloxthemes.com/",
+    category: "blocks",
+  },
+  {
+    slug: "componova",
+    name: "Componova",
+    url: "https://www.componova.design/",
+    category: "components",
+  },
+  {
+    slug: "interfaces",
+    name: "Interfaces",
+    url: "https://interfaces.dev/",
+    category: "resources",
+  },
+  {
+    slug: "devsloka-ui",
+    name: "Devsloka UI",
+    url: "https://ui.devsloka.in/components",
+    category: "animations",
+  },
+  {
+    slug: "planes",
+    name: "Planes",
+    url: "https://useplanes.com/",
+    category: "animations",
+  },
+  {
+    slug: "jakub-details",
+    name: "Details that make interfaces feel better",
+    url: "https://jakub.kr/writing/details-that-make-interfaces-feel-better",
+    category: "resources",
+  },
+  {
+    slug: "temlis",
+    name: "Temlis",
+    url: "https://temlis.com/templates",
+    category: "blocks",
+  },
+  {
+    slug: "koala-ui",
+    name: "Koala UI",
+    url: "https://www.koalaui.com/templates",
+    category: "blocks",
+  },
+  {
+    slug: "ui-stacks",
+    name: "UI Stacks",
+    url: "https://uistacks.dev/",
+    category: "components",
+  },
+  {
+    slug: "fluid-functionalism",
+    name: "Fluid Functionalism",
+    url: "https://www.fluidfunctionalism.com/",
+    category: "components",
+  },
+  {
+    slug: "dark-design",
+    name: "Dark Design",
+    url: "https://www.dark.design/",
+    category: "inspiration",
+  },
+  {
+    slug: "minimal-gallery",
+    name: "Minimal Gallery",
+    url: "https://minimal.gallery/",
+    category: "inspiration",
+  },
 ];
 
 export const CATEGORY_KEYS: CategoryKey[] = [

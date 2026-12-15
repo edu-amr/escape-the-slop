@@ -1,5 +1,5 @@
+import { Button } from "@/components/button";
 import { Icon } from "@/components/icon";
-import { RimButton } from "@/components/rim-button";
 import { formatStars, getStars } from "@/lib/github";
 import { REPO_URL } from "@/lib/site";
 
@@ -9,7 +9,7 @@ const GITHUB_PATH =
 export async function GithubLink({ label }: { label: string }) {
   const stars = await getStars();
   return (
-    <RimButton href={REPO_URL} aria-label={label} title={label}>
+    <Button variant="glass" size="lg" href={REPO_URL} aria-label={label} title={label}>
       <svg
         viewBox="0 0 24 24"
         width={16}
@@ -20,11 +20,11 @@ export async function GithubLink({ label }: { label: string }) {
         <path d={GITHUB_PATH} />
       </svg>
       {stars !== null ? (
-        <span className="hub-rim-count">
+        <span className="g-star">
           <Icon name="star" size={13} />
           {formatStars(stars)}
         </span>
       ) : null}
-    </RimButton>
+    </Button>
   );
 }

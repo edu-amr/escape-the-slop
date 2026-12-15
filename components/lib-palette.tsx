@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 import type { Dictionary } from "@/data/i18n";
 import type { CategoryKey } from "@/data/libs";
 import { type LibItem, matchesTerm } from "@/lib/lib-filter";
+import { animatePanel } from "@/lib/panel-motion";
 
 export function LibPalette({
   dict,
@@ -28,6 +29,25 @@ export function LibPalette({
       matchesTerm(item, term, dict),
   );
   const input = useRef<HTMLInputElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
+  const backdrop = useRef<HTMLDivElement>(null);
+  const closing = useRef(false);
+
+  // abre com fade e leve subida
+  useLayoutEffect(() => {
+    const element = panel.current;
+    if (!element) return;
+    return animatePanel(element, backdrop.current, "in");
+  }, []);
+
+  // fecha no mesmo ritmo, só que mais rápido
+  function close(value: string) {
+    if (closing.current) return;
+    closing.current = true;
+    const element = panel.current;
+    if (!element) return onClose(value);
+    animatePanel(element, backdrop.current, "out", () => onClose(value));
+  }
   const list = useRef<HTMLUListElement>(null);
 
   useEffect(() => {
@@ -50,7 +70,7 @@ export function LibPalette({
   function onKeyDown(event: React.KeyboardEvent) {
     if (event.key === "Escape") {
       event.preventDefault();
-      onClose(query);
+      close(query);
     } else if (event.key === "ArrowDown") {
       event.preventDefault();
       setActive(Math.min(current + 1, results.length - 1));
@@ -72,11 +92,15 @@ export function LibPalette({
       className="fixed inset-0 z-50 flex items-start justify-center px-5 pt-[10vh] max-sm:items-end max-sm:px-0 max-sm:pt-0"
     >
       <div
+        ref={backdrop}
         aria-hidden="true"
-        onClick={() => onClose(query)}
+        onClick={() => close(query)}
         className="absolute inset-0 bg-black/40 backdrop-blur-[3px]"
       />
-      <div className="relative flex h-[min(34rem,70vh)] w-[40rem] max-w-full flex-col overflow-hidden rounded-[var(--radius)] border border-[var(--tertiary)] bg-[var(--background)] text-[var(--primary)] shadow-[0_24px_80px_#0004] max-sm:h-[86svh] max-sm:rounded-b-none">
+      <div
+        ref={panel}
+        className="relative flex h-[min(34rem,70vh)] w-[40rem] max-w-full flex-col overflow-hidden rounded-[var(--radius)] border border-[var(--tertiary)] bg-[var(--background)] text-[var(--primary)] shadow-[0_24px_80px_#0004] max-sm:h-[86svh] max-sm:rounded-b-none"
+      >
         <div className="flex flex-col gap-2.5 border-b border-[var(--tertiary)] px-4 py-3.5">
           <input
             ref={input}

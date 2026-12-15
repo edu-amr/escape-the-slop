@@ -14,6 +14,11 @@ const AI_CRAWLERS = [
   "Google-Extended",
   "Applebot-Extended",
   "CCBot",
+  "Meta-ExternalAgent",
+  "Amazonbot",
+  "DuckAssistBot",
+  "MistralAI-User",
+  "cohere-ai",
 ];
 
 export default function robots(): MetadataRoute.Robots {

@@ -28,6 +28,8 @@ export type Dictionary = {
   hintOpen: string;
   github: string;
   newTab: string;
+  open: string;
+  madeBy: string;
   preview: string;
   noPreview: string;
   seo: { title: string; description: string; keywords: string[] };
@@ -69,6 +71,8 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     hintOpen: "abrir",
     github: "Ver o código no GitHub",
     newTab: "abre em nova aba",
+    open: "Abrir site",
+    madeBy: "por",
     preview: "Prévia do site",
     noPreview: "Sem prévia",
     seo: {
@@ -122,6 +126,8 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     hintOpen: "open",
     github: "View the code on GitHub",
     newTab: "opens in a new tab",
+    open: "Open site",
+    madeBy: "by",
     preview: "Preview of the site",
     noPreview: "No preview",
     seo: {
@@ -175,6 +181,8 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     hintOpen: "ouvrir",
     github: "Voir le code sur GitHub",
     newTab: "s'ouvre dans un nouvel onglet",
+    open: "Ouvrir le site",
+    madeBy: "par",
     preview: "Aperçu du site",
     noPreview: "Pas d'aperçu",
     seo: {
@@ -228,6 +236,8 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     hintOpen: "abrir",
     github: "Ver el código en GitHub",
     newTab: "se abre en una pestaña nueva",
+    open: "Abrir sitio",
+    madeBy: "por",
     preview: "Vista previa del sitio",
     noPreview: "Sin vista previa",
     seo: {

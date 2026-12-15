@@ -1,28 +1,23 @@
-import { Archivo } from "next/font/google";
+import { Archivo, PT_Mono } from "next/font/google";
 import localFont from "next/font/local";
 
-const generalSans = localFont({
-  src: "./fonts/general-sans.woff2",
-  weight: "200 700",
-  variable: "--font-general-sans",
-  display: "swap",
-});
-
-const display = Archivo({
+/** Archivo: títulos (500) e texto corrido (400), como no sistema de referência. */
+const sans = Archivo({
   subsets: ["latin"],
-  axes: ["wdth"],
   weight: "variable",
-  variable: "--font-display",
+  variable: "--font-sans-brand",
   display: "swap",
 });
 
-const pixelifySans = localFont({
-  src: "./fonts/pixelify-sans.woff2",
-  weight: "400 700",
-  variable: "--font-pixelify-sans",
+/** PT Mono: rótulos, contadores, atalhos e dados. */
+const mono = PT_Mono({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-mono-brand",
   display: "swap",
 });
 
+/** Só a página 404 usa a Geist Mono. */
 const geistMono = localFont({
   src: "./fonts/geist-mono.woff2",
   weight: "100 900",
@@ -30,4 +25,4 @@ const geistMono = localFont({
   display: "swap",
 });
 
-export const fontVariables = `${generalSans.variable} ${display.variable} ${pixelifySans.variable} ${geistMono.variable}`;
+export const fontVariables = `${sans.variable} ${mono.variable} ${geistMono.variable}`;

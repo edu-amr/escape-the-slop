@@ -2,51 +2,76 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const HOME = "/";
 
-function Row({ children, n }: { children: React.ReactNode; n?: number }) {
-  return (
-    <p className="nf-row">
-      <span>{children}</span>
-      {n !== undefined && <span>{n}</span>}
-    </p>
-  );
-}
+const pad = (value: number) => String(value).padStart(2, "0");
 
-export function NotFoundTerminal() {
+/** 404 como tela azul de videocassete: OSD do VHS, tracking, ruído e uma tela de erro à moda de Windows 9x. */
+export function NotFoundTerminal({ libCount }: { libCount: number }) {
   const router = useRouter();
   const root = useRef<HTMLElement>(null);
+  const [seconds, setSeconds] = useState(0);
+  const [stamp, setStamp] = useState("");
 
-  // boot: cada linha aparece em sequência, como um terminal carregando
+  // contador do videocassete e data impressa na fita
+  useEffect(() => {
+    const months = [
+      "JAN",
+      "FEV",
+      "MAR",
+      "ABR",
+      "MAI",
+      "JUN",
+      "JUL",
+      "AGO",
+      "SET",
+      "OUT",
+      "NOV",
+      "DEZ",
+    ];
+    const now = new Date();
+    const stampTimer = window.setTimeout(
+      () =>
+        setStamp(`${months[now.getMonth()]}. ${pad(now.getDate())} ${now.getFullYear()}`),
+      0,
+    );
+    const timer = window.setInterval(() => setSeconds((value) => value + 1), 1000);
+    return () => {
+      window.clearTimeout(stampTimer);
+      window.clearInterval(timer);
+    };
+  }, []);
+
+  // rajadas de glitch em intervalos aleatórios
   useEffect(() => {
     const el = root.current;
-    if (!el) return;
-    el.querySelectorAll<HTMLElement>(
-      ".nf-cols p, .nf-title, .nf-prompt, .nf-dots",
-    ).forEach((node, i) => node.style.setProperty("--i", String(i)));
-    el.classList.add("nf-booted");
-    // rajadas de glitch em intervalos aleatórios
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let timer: number;
     const burst = () => {
       el.classList.add("nf-glitch");
       window.setTimeout(
         () => el.classList.remove("nf-glitch"),
-        120 + Math.random() * 260,
+        140 + Math.random() * 280,
       );
-      timer = window.setTimeout(burst, 1400 + Math.random() * 3600);
+      timer = window.setTimeout(burst, 1800 + Math.random() * 4200);
     };
-    timer = window.setTimeout(burst, 1800);
+    timer = window.setTimeout(burst, 1600);
     return () => window.clearTimeout(timer);
   }, []);
+
+  // qualquer tecla continua, como na tela azul de verdade
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Enter" || e.key === "Escape") router.push(HOME);
+    const onKey = (event: KeyboardEvent) => {
+      if (event.metaKey || event.ctrlKey || event.altKey || event.key === "Tab") return;
+      router.push(HOME);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [router]);
+
+  const timecode = `${Math.floor(seconds / 3600)}:${pad(Math.floor(seconds / 60) % 60)}:${pad(seconds % 60)}`;
 
   return (
     <main className="nf" ref={root}>
@@ -54,10 +79,9 @@ export function NotFoundTerminal() {
         <filter id="nf-distort" x="0" y="0" width="100%" height="100%">
           <feTurbulence
             type="fractalNoise"
-            baseFrequency="0.002 0.06"
+            baseFrequency="0.002 0.07"
             numOctaves="1"
             seed="3"
-            result="n"
           >
             <animate
               attributeName="seed"
@@ -69,14 +93,13 @@ export function NotFoundTerminal() {
           </feTurbulence>
           <feDisplacementMap
             in="SourceGraphic"
-            in2="n"
             scale="0"
             xChannelSelector="R"
             yChannelSelector="G"
           >
             <animate
               attributeName="scale"
-              values="0;0;0;0;0;60;0;0;18;0;0;0;120;0;0"
+              values="0;0;0;0;0;70;0;0;22;0;0;0;130;0;0"
               keyTimes="0;.15;.3;.45;.55;.57;.6;.7;.72;.75;.85;.9;.91;.94;1"
               dur="7s"
               repeatCount="indefinite"
@@ -84,156 +107,70 @@ export function NotFoundTerminal() {
           </feDisplacementMap>
         </filter>
       </svg>
-      <div className="nf-noise" aria-hidden />
-      <div className="nf-tracking" aria-hidden />
-      <div className="nf-scanline" aria-hidden />
-      <div className="nf-cols">
-        <div className="nf-col">
-          <p className="nf-home-wrap">
-            <Link href={HOME} className="nf-link">
-              :/ ESCAPE-THE-SLOP
-            </Link>
-          </p>
-          <div className="nf-hide-sm">
-            <p>SYSTEM: ESCAPE-THE-SLOP_404_HANDLER</p>
-            <p>RUNNING ERROR ROUTINE...</p>
-            <p>&gt;&gt;&gt; PAGE NOT FOUND_EXCEPTION</p>
-            <br />
-            <p>CURATOR AUTOCODER // LIBRARY RETRIEVAL</p>
-            <p>FAILURE LOC 004: ATTEMPTED TO LOAD</p>
-            <p>RESOURCE [404.PAGE]</p>
-            <p>STATUS: NULL_POINTER_REFERENCE</p>
-            <p>RETURN CODE: -404</p>
-          </div>
-        </div>
 
-        <div className="nf-col nf-col-mid">
-          <div>
-            <Row n={10}>
-              <i className="nf-block" />
-              404 error : página não encontrada
-            </Row>
-            <Row n={20}>CURATOR AUTOCODER // LIBRARY RETRIEVAL FAILURE</Row>
-            <Row n={30}>LOC 004: ATTEMPTED TO LOAD RESOURCE [404.PAGE]</Row>
-            <Row n={40}>a curadoria vai tentar</Row>
-            <Row n={50}>to REBOOT THE SYSTEM</Row>
-          </div>
-          <div>
-            <p>SYSTEM TRACE:</p>
-            <br />
+      <div className="nf-screen">
+        <header className="nf-osd">
+          <span className="nf-play">PLAY ▶</span>
+          <span>SP {timecode}</span>
+        </header>
+
+        <section className="nf-body">
+          <h1 className="nf-code" data-text="404" aria-label="Erro 404">
+            404
+          </h1>
+
+          <div className="nf-bsod">
+            <p className="nf-label">ESCAPE THE SLOP</p>
             <p>
-              0001 LOAD{" "}
-              <Link className="nf-link" href={HOME}>
-                /bibliotecas
-              </Link>
+              Ocorreu uma exceção 404 em 0028:C0034B23 no driver CURADORIA.VXD. A página
+              que você tentou abrir não existe neste endereço.
             </p>
             <p>
-              0002 RUN{" "}
+              <span className="nf-bullet">*</span> Pressione <kbd>ENTER</kbd> para voltar
+              ao início.
+            </p>
+            <p>
+              <span className="nf-bullet">*</span> Pressione <kbd>ESC</kbd> para reiniciar
+              a navegação. Você pode perder o rumo.
+            </p>
+            <p>
+              <span className="nf-bullet">*</span> Ou escolha o idioma:{" "}
+              <Link className="nf-link" href="/">
+                PT
+              </Link>{" "}
               <Link className="nf-link" href="/en">
-                /en
-              </Link>
-            </p>
-            <p>
-              0003 RUN{" "}
+                EN
+              </Link>{" "}
               <Link className="nf-link" href="/es">
-                /es
+                ES
+              </Link>{" "}
+              <Link className="nf-link" href="/fr">
+                FR
               </Link>
             </p>
-            <p>0004 EXIT</p>
+            <p className="nf-stop">
+              STOP: 0x00000194 (PAGE_NOT_FOUND) · {libCount} bibliotecas detectadas,
+              nenhuma neste endereço.
+            </p>
+            <p className="nf-continue">
+              <Link href={HOME} className="nf-link">
+                Pressione qualquer tecla para continuar
+              </Link>
+              <i className="nf-cursor" aria-hidden />
+            </p>
           </div>
-          <div>
-            <p>IF SLOP == TRUE THEN</p>
-            <p>PRINT &quot;ESCAPE O SLOP. SEMPRE EXISTE UMA BIBLIOTECA MELHOR.&quot;</p>
-            <br />
-            <Row n={60}>&gt; EXECUTION HALTED</Row>
-            <Row n={70}>&gt; MEMORY ADDRESS NOT ALLOCATED</Row>
-            <Row n={80}>&gt; REDIRECT PATH UNDEFINED</Row>
-            <Row n={90}>&gt; INITIATE MANUAL REBOOT (HOME)</Row>
-          </div>
-          <div>
-            <p>0001 — ALLOCATE MEMORY BLOCK [PAGE.DATA]</p>
-            <p>0002 — DATA STREAM EMPTY</p>
-            <p>0003 — RETRIEVE FROM CACHE... TIMEOUT</p>
-            <p>0004 — CACHE INDEX OUT OF RANGE</p>
-            <p>0005 — 160 BIBLIOTECAS DETECTADAS, NENHUMA NESTE ENDEREÇO</p>
-            <br />
-            <p>ERROR 404xSL: RESOURCE NOT FOUND</p>
-            <p>CAUSE: UNKNOWN</p>
-            <p>LIKELY REASONS:</p>
-            <p>- LINK QUEBRADO</p>
-            <p>- CAMINHO DIGITADO ERRADO</p>
-            <p>RECOVERY STEPS:</p>
-            <p>&gt; TRY AGAIN</p>
-            <Link href={HOME} className="nf-stretch-wrap">
-              <Row n={100}>&gt; GO HOME</Row>
-              <span className="nf-stretch nf-s3" aria-hidden>
-                <span>&gt; GO HOME</span>
-                <span>100</span>
-              </span>
-              <span className="nf-stretch nf-s7" aria-hidden>
-                <span>&gt; GO HOME</span>
-                <span>100</span>
-              </span>
-              <span className="nf-stretch nf-s16" aria-hidden>
-                <span>&gt; GO HOME</span>
-                <span>100</span>
-              </span>
-            </Link>
-          </div>
-        </div>
+        </section>
 
-        <div className="nf-col nf-hide-md nf-nowrap">
-          <div>
-            <p>NOTE_01: NEM TODA BIBLIOTECA É SLOP.</p>
-            <p>NOTE_02: GOSTO TAMBÉM SE CURA.</p>
-            <p>NOTE_03: TEMPLATE GENÉRICO É GLITCH NÃO INTENCIONAL.</p>
-            <p>NOTE_04: TUDO QUE ESTÁ QUEBRADO AINDA RODA DE ALGUM JEITO.</p>
-          </div>
-          <div>
-            <p>&gt; INITIALIZING ESCAPE-THE-SLOP FRAMEWORK</p>
-            <p>&gt; SYSTEM CLOCK SYNC: ±0.0001s</p>
-            <p>&gt; BOOT SECTOR CLEAN</p>
-            <br />
-            <div className="nf-dots" aria-hidden />
-          </div>
-          <div>
-            <p>&gt; Trace do sistema indica ausência, não defeito.</p>
-            <p>&gt; Nada corrompido. Nada apagado. A página simplesmente nunca chegou.</p>
-            <p>&gt;</p>
-            <p>&gt; O servidor responde com silêncio, como um catálogo que lembra</p>
-            <p>&gt; dos ícones, mas não do endereço.</p>
-            <br />
-            <p>[MEMORY DUMP /dev/escape-the-slop/logs/404]</p>
-            <br />
-            <p>0001 &gt; O sistema lembra de cards, mas não deste.</p>
-            <p>0002 &gt; Alguém digitou um caminho que nunca existiu.</p>
-            <p>0003 &gt; Os logs se encheram de redundância poética.</p>
-            <p>0004 &gt; Em algum lugar da máquina, um eco respondeu.</p>
-            <p>0005 &gt; END OF MEMORY SECTOR 404.</p>
-          </div>
-        </div>
+        <footer className="nf-osd nf-osd-bottom">
+          <span>CH 04 · NO SIGNAL</span>
+          <span>{stamp}</span>
+        </footer>
       </div>
 
-      <div className="nf-bottom">
-        <div className="nf-title" data-text="> 404 página não encontrada">
-          &gt; 404 página não encontrada
-        </div>
-        <div className="nf-prompt">
-          <span>&gt; pressione enter para reiniciar</span>
-          <Link href={HOME} className="nf-key nf-blink">
-            Enter
-          </Link>
-        </div>
-        <div className="nf-prompt nf-right">
-          <span>ou pressione</span>
-          <span className="nf-key">ESC</span>
-          <span>se tiver coragem.</span>
-        </div>
-      </div>
-
-      <Link href={HOME} className="nf-back">
-        Voltar para o início
-      </Link>
+      <div className="nf-band" aria-hidden />
+      <div className="nf-noise" aria-hidden />
+      <div className="nf-scan" aria-hidden />
+      <div className="nf-vignette" aria-hidden />
     </main>
   );
 }

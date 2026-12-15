@@ -1,7 +1,8 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 
-import { Badge } from "@/components/badge";
+import Image from "next/image";
+
 import { Icon } from "@/components/icon";
 import type { Dictionary } from "@/data/i18n";
 import { hostOf, type Lib } from "@/data/libs";
@@ -18,41 +19,44 @@ export function LibCard({ lib, dict }: { lib: Lib; dict: Dictionary }) {
       target="_blank"
       rel="noopener"
       aria-label={`${lib.name} (${dict.newTab})`}
-      className="hub-card"
+      className="g-card"
     >
-      <div className="hub-card-shot">
+      <div className="g-card-tile">
         {hasPreview ? (
-          <img
+          <Image
             src={`/previews/${lib.slug}.jpg`}
             alt={`${dict.preview} ${lib.name}`}
-            width={1280}
-            height={1000}
-            loading="lazy"
-            decoding="async"
+            fill
+            sizes="(min-width: 1600px) 25vw, (min-width: 1100px) 33vw, (min-width: 640px) 50vw, 100vw"
+            quality={70}
             draggable={false}
           />
         ) : (
-          <div className="hub-card-empty">
+          <div className="g-card-empty">
             <p>{lib.name}</p>
             <span>{dict.noPreview}</span>
           </div>
         )}
+        <span className="g-follow g-liquid" aria-hidden="true">
+          {dict.open}
+          <Icon name="arrow-right-up" size={14} />
+        </span>
+        <span className="g-card-go g-liquid" aria-hidden="true">
+          <Icon name="arrow-right-up" size={16} />
+        </span>
       </div>
-      <div className="hub-card-row">
+      <div className="g-card-row">
         <img
           src={`https://www.google.com/s2/favicons?domain=${host}&sz=32`}
           alt=""
-          width={18}
-          height={18}
+          width={16}
+          height={16}
           loading="lazy"
           decoding="async"
         />
         <h2>{lib.name}</h2>
-        <Badge className="hub-card-cat">{dict.categories[lib.category]}</Badge>
-        <span className="hub-card-go">
-          <Icon name="arrow-right-up" size={14} />
-        </span>
       </div>
+      <p className="g-card-cat">{dict.categories[lib.category]}</p>
     </a>
   );
 }

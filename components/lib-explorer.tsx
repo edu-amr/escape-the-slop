@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 
+import { Button } from "@/components/button";
 import { LibNotch } from "@/components/lib-notch";
 import { LibPalette } from "@/components/lib-palette";
 import { LibToolbar, type Order } from "@/components/lib-toolbar";
@@ -68,7 +69,7 @@ export function LibExplorer({
   }, []);
 
   return (
-    <section id="explorar" aria-label={dict.title} className="hub-explorer">
+    <section id="explorar" aria-label={dict.title} className="g-section g-explorer">
       <LibToolbar
         dict={dict}
         order={order}
@@ -92,29 +93,26 @@ export function LibExplorer({
           key={`${order}-${seed}-${categories.join(",")}-${term}`}
           onPointerMove={tilt}
           onPointerLeave={untilt}
-          className="hub-grid"
+          className="g-cards"
         >
-          {visible.map(({ item, index }, position) => (
-            <li
-              key={item.slug}
-              style={{ "--i": Math.min(position, 14) } as React.CSSProperties}
-            >
+          {visible.map(({ item, index }) => (
+            <li key={item.slug} data-reveal>
               {children[index]}
             </li>
           ))}
         </ul>
       ) : (
-        <div className="hub-empty">
+        <div className="g-empty">
           <p>{dict.empty}</p>
-          <button
-            type="button"
+          <Button
+            size="lg"
             onClick={() => {
               setCategories([]);
               setQuery("");
             }}
           >
             {dict.clearAll}
-          </button>
+          </Button>
         </div>
       )}
       <LibNotch

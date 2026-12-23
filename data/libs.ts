@@ -817,12 +817,6 @@ export const LIBS: Lib[] = [
     category: "components",
   },
   {
-    slug: "amicro",
-    name: "Amicro",
-    url: "https://amicro.dev/",
-    category: "components",
-  },
-  {
     slug: "vengeance-ui",
     name: "Vengeance UI",
     url: "https://www.vengenceui.com/",

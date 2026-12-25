@@ -271,21 +271,9 @@ export const LIBS: Lib[] = [
     category: "components",
   },
   {
-    slug: "untitled-ui",
-    name: "Untitled UI",
-    url: "https://www.untitledui.com/react",
-    category: "components",
-  },
-  {
     slug: "kibo-ui",
     name: "Kibo UI",
     url: "https://www.kibo-ui.com/",
-    category: "components",
-  },
-  {
-    slug: "create-ui",
-    name: "Create UI",
-    url: "https://createui.co/docs/components",
     category: "components",
   },
   {
@@ -383,12 +371,6 @@ export const LIBS: Lib[] = [
     name: "Design Bookmark Motion",
     url: "https://designbookmark.com/motion",
     category: "resources",
-  },
-  {
-    slug: "livekit-agents-ui",
-    name: "LiveKit Agents UI",
-    url: "https://docs.livekit.io/frontends/agents-ui/",
-    category: "components",
   },
   {
     slug: "marked",
@@ -499,12 +481,6 @@ export const LIBS: Lib[] = [
     category: "components",
   },
   {
-    slug: "best-saas-web-designs",
-    name: "Best SaaS Web Designs",
-    url: "https://bestsaaswebdesigns.com/",
-    category: "inspiration",
-  },
-  {
     slug: "khagwal-3d",
     name: "Khagwal 3D",
     url: "https://3d.khagwal.com/",
@@ -527,12 +503,6 @@ export const LIBS: Lib[] = [
     name: "Mebius Charts",
     url: "https://www.mebius.design/freebies/charts",
     category: "charts",
-  },
-  {
-    slug: "ratcn",
-    name: "ratcn",
-    url: "https://ratcn.com/",
-    category: "components",
   },
   {
     slug: "srcl",

@@ -559,18 +559,6 @@ export const LIBS: Lib[] = [
     category: "inspiration",
   },
   {
-    slug: "unsplash",
-    name: "Unsplash",
-    url: "https://unsplash.com/pt-br",
-    category: "resources",
-  },
-  {
-    slug: "pexels",
-    name: "Pexels",
-    url: "https://www.pexels.com/pt-br/",
-    category: "resources",
-  },
-  {
     slug: "design-details",
     name: "Design Details",
     url: "https://designdetails.io/",
@@ -581,12 +569,6 @@ export const LIBS: Lib[] = [
     name: "Space UI",
     url: "https://www.spaceui.one/",
     category: "components",
-  },
-  {
-    slug: "undraw",
-    name: "unDraw",
-    url: "https://undraw.co/",
-    category: "resources",
   },
   {
     slug: "best-saas-web-designs",
@@ -604,12 +586,6 @@ export const LIBS: Lib[] = [
     slug: "pryzm",
     name: "Pryzm",
     url: "https://pryzm.design/",
-    category: "resources",
-  },
-  {
-    slug: "open-doodles",
-    name: "Open Doodles",
-    url: "https://opendoodles.com/",
     category: "resources",
   },
   {

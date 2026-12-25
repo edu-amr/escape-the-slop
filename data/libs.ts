@@ -547,12 +547,6 @@ export const LIBS: Lib[] = [
     category: "resources",
   },
   {
-    slug: "branding-website",
-    name: "Branding Website",
-    url: "https://www.brandingwebsite.com/",
-    category: "inspiration",
-  },
-  {
     slug: "calltoinspiration",
     name: "CallToInspiration",
     url: "https://calltoinspiration.com/",

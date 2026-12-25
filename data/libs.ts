@@ -175,12 +175,6 @@ export const LIBS: Lib[] = [
     category: "animations",
   },
   {
-    slug: "retro-ui",
-    name: "RetroUI",
-    url: "https://www.retroui.dev/",
-    category: "components",
-  },
-  {
     slug: "paper-design",
     name: "Paper Design",
     url: "https://paper.design/",

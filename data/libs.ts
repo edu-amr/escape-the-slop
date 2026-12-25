@@ -181,18 +181,6 @@ export const LIBS: Lib[] = [
     category: "components",
   },
   {
-    slug: "8bitcn",
-    name: "8bitcn",
-    url: "https://www.8bitcn.com/",
-    category: "components",
-  },
-  {
-    slug: "nes-css",
-    name: "NES.css",
-    url: "https://nostalgic-css.github.io/NES.css/",
-    category: "components",
-  },
-  {
     slug: "98-css",
     name: "98.css",
     url: "https://jdan.github.io/98.css/",
@@ -437,12 +425,6 @@ export const LIBS: Lib[] = [
     name: "Design Bookmark Motion",
     url: "https://designbookmark.com/motion",
     category: "resources",
-  },
-  {
-    slug: "uiverse",
-    name: "Uiverse",
-    url: "https://uiverse.io/",
-    category: "components",
   },
   {
     slug: "livekit-agents-ui",
@@ -841,21 +823,9 @@ export const LIBS: Lib[] = [
     category: "animations",
   },
   {
-    slug: "forgegui",
-    name: "ForgeGUI",
-    url: "https://forgegui.com/",
-    category: "resources",
-  },
-  {
     slug: "kobra",
     name: "Kobra",
     url: "https://kobra.systems/components/input-otp",
-    category: "components",
-  },
-  {
-    slug: "drawably",
-    name: "drawably",
-    url: "https://www.drawably.dev/",
     category: "components",
   },
   {
@@ -875,12 +845,6 @@ export const LIBS: Lib[] = [
     name: "Torph",
     url: "https://torph.lochie.me/",
     category: "animations",
-  },
-  {
-    slug: "its-hover-icons",
-    name: "itshover Icons",
-    url: "https://www.itshover.com/icons",
-    category: "icons",
   },
   {
     slug: "iconly",

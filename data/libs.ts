@@ -619,12 +619,6 @@ export const LIBS: Lib[] = [
     category: "animations",
   },
   {
-    slug: "activeframe",
-    name: "ActiveFrame",
-    url: "https://github.com/activetheory/activeframe",
-    category: "resources",
-  },
-  {
     slug: "taste-skill",
     name: "Taste Skill",
     url: "https://www.tasteskill.dev/",
@@ -791,12 +785,6 @@ export const LIBS: Lib[] = [
     name: "Craft Noise",
     url: "https://craft.gustavofior.com/noise",
     category: "resources",
-  },
-  {
-    slug: "metalui",
-    name: "MetalUI",
-    url: "https://metalui.dev/",
-    category: "components",
   },
   {
     slug: "craftwork",

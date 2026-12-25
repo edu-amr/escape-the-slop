@@ -415,12 +415,6 @@ export const LIBS: Lib[] = [
     category: "blocks",
   },
   {
-    slug: "icona",
-    name: "Icona",
-    url: "https://icona.works/",
-    category: "icons",
-  },
-  {
     slug: "horizonx",
     name: "HorizonX",
     url: "https://horizonx.so/",
@@ -454,12 +448,6 @@ export const LIBS: Lib[] = [
     slug: "calltoinspiration",
     name: "CallToInspiration",
     url: "https://calltoinspiration.com/",
-    category: "inspiration",
-  },
-  {
-    slug: "abtest-design",
-    name: "abtest.design",
-    url: "https://abtest.design/",
     category: "inspiration",
   },
   {

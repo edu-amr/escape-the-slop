@@ -469,12 +469,6 @@ export const LIBS: Lib[] = [
     category: "resources",
   },
   {
-    slug: "wunderui",
-    name: "WunderUI",
-    url: "https://wunderui.com/",
-    category: "components",
-  },
-  {
     slug: "illlustrations",
     name: "Illlustrations",
     url: "https://illlustrations.co/",
@@ -527,12 +521,6 @@ export const LIBS: Lib[] = [
     name: "Pryzm",
     url: "https://pryzm.design/",
     category: "resources",
-  },
-  {
-    slug: "motionvideo",
-    name: "MotionVideo",
-    url: "https://motionvideo.xyz/pt",
-    category: "inspiration",
   },
   {
     slug: "bklit-tanstack-charts",
@@ -893,12 +881,6 @@ export const LIBS: Lib[] = [
     slug: "ui-stacks",
     name: "UI Stacks",
     url: "https://uistacks.dev/",
-    category: "components",
-  },
-  {
-    slug: "fluid-functionalism",
-    name: "Fluid Functionalism",
-    url: "https://www.fluidfunctionalism.com/",
     category: "components",
   },
   {

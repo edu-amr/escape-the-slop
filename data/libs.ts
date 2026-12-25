@@ -109,12 +109,6 @@ export const LIBS: Lib[] = [
     category: "components",
   },
   {
-    slug: "rare-ui",
-    name: "Rare UI",
-    url: "https://www.rareui.com",
-    category: "components",
-  },
-  {
     slug: "board-ui",
     name: "Board UI",
     url: "https://www.boardui.com/pt-br",
@@ -1020,12 +1014,6 @@ export const LIBS: Lib[] = [
     name: "Breeze UI",
     url: "https://www.breezeui.com/",
     category: "components",
-  },
-  {
-    slug: "libraries-dev",
-    name: "Libraries.dev",
-    url: "https://libraries.dev/",
-    category: "resources",
   },
   {
     slug: "motionin",

@@ -523,12 +523,6 @@ export const LIBS: Lib[] = [
     category: "resources",
   },
   {
-    slug: "uselayouts",
-    name: "useLayouts",
-    url: "https://uselayouts.com/",
-    category: "components",
-  },
-  {
     slug: "swiftpieces",
     name: "SwiftPieces",
     url: "https://swiftpieces.com/",

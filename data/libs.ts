@@ -361,12 +361,6 @@ export const LIBS: Lib[] = [
     category: "components",
   },
   {
-    slug: "audiocn",
-    name: "AudioCN",
-    url: "https://www.audiocn.dev/",
-    category: "components",
-  },
-  {
     slug: "designbookmark-motion",
     name: "Design Bookmark Motion",
     url: "https://designbookmark.com/motion",

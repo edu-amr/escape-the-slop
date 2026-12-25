@@ -301,12 +301,6 @@ export const LIBS: Lib[] = [
     category: "components",
   },
   {
-    slug: "illos",
-    name: "Illos",
-    url: "https://illos.dev/library/",
-    category: "resources",
-  },
-  {
     slug: "pasta-ui",
     name: "Pasta UI",
     url: "https://pastaui.com/",

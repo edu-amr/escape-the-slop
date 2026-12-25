@@ -535,12 +535,6 @@ export const LIBS: Lib[] = [
     category: "components",
   },
   {
-    slug: "zoxilsi-studio",
-    name: "Zoxilsi Studio",
-    url: "https://studio.zoxilsi.cc/",
-    category: "resources",
-  },
-  {
     slug: "illlustrations",
     name: "Illlustrations",
     url: "https://illlustrations.co/",
@@ -659,12 +653,6 @@ export const LIBS: Lib[] = [
     name: "Dot Matrix",
     url: "https://dotmatrix.zzzzshawn.cloud/",
     category: "components",
-  },
-  {
-    slug: "free-faces",
-    name: "Free Faces",
-    url: "https://www.freefaces.gallery/",
-    category: "resources",
   },
   {
     slug: "gooey",
@@ -907,18 +895,6 @@ export const LIBS: Lib[] = [
     category: "resources",
   },
   {
-    slug: "uncut",
-    name: "UNCUT.wtf",
-    url: "https://uncut.wtf/",
-    category: "resources",
-  },
-  {
-    slug: "oneworks-avatars",
-    name: "OneWorks Avatars",
-    url: "https://oneworks.cloud/avatar/",
-    category: "resources",
-  },
-  {
     slug: "torph",
     name: "Torph",
     url: "https://torph.lochie.me/",
@@ -1014,12 +990,6 @@ export const LIBS: Lib[] = [
     name: "Motion",
     url: "https://motionin.design/",
     category: "blocks",
-  },
-  {
-    slug: "myui",
-    name: "MyUI",
-    url: "https://myuiclub.com/",
-    category: "components",
   },
   {
     slug: "velox-themes",

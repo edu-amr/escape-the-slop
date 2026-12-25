@@ -181,12 +181,6 @@ export const LIBS: Lib[] = [
     category: "components",
   },
   {
-    slug: "98-css",
-    name: "98.css",
-    url: "https://jdan.github.io/98.css/",
-    category: "components",
-  },
-  {
     slug: "paper-design",
     name: "Paper Design",
     url: "https://paper.design/",
@@ -223,12 +217,6 @@ export const LIBS: Lib[] = [
     category: "animations",
   },
   {
-    slug: "hover-dev",
-    name: "Hover.dev",
-    url: "https://hover.dev/",
-    category: "animations",
-  },
-  {
     slug: "tremor",
     name: "Tremor",
     url: "https://tremor.so/",
@@ -251,24 +239,6 @@ export const LIBS: Lib[] = [
     name: "Hugeicons",
     url: "https://hugeicons.com/icons/stroke-rounded",
     category: "icons",
-  },
-  {
-    slug: "ant-design",
-    name: "Ant Design",
-    url: "https://ant.design/components/overview",
-    category: "components",
-  },
-  {
-    slug: "daisy-ui",
-    name: "daisyUI",
-    url: "https://daisyui.com/",
-    category: "components",
-  },
-  {
-    slug: "material-ui",
-    name: "Material UI",
-    url: "https://mui.com/",
-    category: "components",
   },
   {
     slug: "awesome-shadcn",
@@ -415,12 +385,6 @@ export const LIBS: Lib[] = [
     category: "components",
   },
   {
-    slug: "termcn",
-    name: "TermCN",
-    url: "https://www.termcn.dev/",
-    category: "components",
-  },
-  {
     slug: "designbookmark-motion",
     name: "Design Bookmark Motion",
     url: "https://designbookmark.com/motion",
@@ -479,12 +443,6 @@ export const LIBS: Lib[] = [
     name: "Icona",
     url: "https://icona.works/",
     category: "icons",
-  },
-  {
-    slug: "looseleaf",
-    name: "Looseleaf",
-    url: "https://kevintngo.github.io/looseleaf/",
-    category: "components",
   },
   {
     slug: "horizonx",
@@ -703,18 +661,6 @@ export const LIBS: Lib[] = [
     category: "components",
   },
   {
-    slug: "toggles",
-    name: "Toggles",
-    url: "https://toggles.dev/",
-    category: "components",
-  },
-  {
-    slug: "pinui",
-    name: "PinUI",
-    url: "https://www.pinui.xyz/",
-    category: "components",
-  },
-  {
     slug: "cue-kit",
     name: "Cue Kit",
     url: "https://kit.cuedesign.space/",
@@ -731,12 +677,6 @@ export const LIBS: Lib[] = [
     name: "Shadcn Dashboard",
     url: "https://shadcndashboard.dev/",
     category: "blocks",
-  },
-  {
-    slug: "spectrum-ui",
-    name: "Spectrum UI",
-    url: "https://ui.spectrumhq.in/",
-    category: "components",
   },
   {
     slug: "wensity-ui",
@@ -799,12 +739,6 @@ export const LIBS: Lib[] = [
     category: "animations",
   },
   {
-    slug: "rewampui",
-    name: "RewampUI",
-    url: "https://rewampui.com/",
-    category: "components",
-  },
-  {
     slug: "annnimate",
     name: "Annnimate",
     url: "https://annnimate.com/",
@@ -865,12 +799,6 @@ export const LIBS: Lib[] = [
     category: "inspiration",
   },
   {
-    slug: "landingfolio",
-    name: "Landingfolio",
-    url: "https://www.landingfolio.com/",
-    category: "inspiration",
-  },
-  {
     slug: "saaspo",
     name: "Saaspo",
     url: "https://saaspo.com/",
@@ -924,12 +852,6 @@ export const LIBS: Lib[] = [
     name: "Velox Themes",
     url: "https://veloxthemes.com/",
     category: "blocks",
-  },
-  {
-    slug: "componova",
-    name: "Componova",
-    url: "https://www.componova.design/",
-    category: "components",
   },
   {
     slug: "interfaces",

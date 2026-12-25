@@ -403,12 +403,6 @@ export const LIBS: Lib[] = [
     category: "components",
   },
   {
-    slug: "kumo-ui",
-    name: "Kumo",
-    url: "https://kumo-ui.com/",
-    category: "components",
-  },
-  {
     slug: "design-how",
     name: "Design.how",
     url: "https://design.how/",
@@ -497,12 +491,6 @@ export const LIBS: Lib[] = [
     name: "loaders.wtf",
     url: "https://www.loaders.wtf/",
     category: "animations",
-  },
-  {
-    slug: "shader-lab",
-    name: "Shader Lab",
-    url: "https://eng.basement.studio/tools/shader-lab",
-    category: "resources",
   },
   {
     slug: "web-kits-audio",

@@ -175,12 +175,6 @@ export const LIBS: Lib[] = [
     category: "animations",
   },
   {
-    slug: "paper-design",
-    name: "Paper Design",
-    url: "https://paper.design/",
-    category: "animations",
-  },
-  {
     slug: "fancy-components",
     name: "Fancy Components",
     url: "https://www.fancycomponents.dev/",

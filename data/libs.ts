@@ -373,12 +373,6 @@ export const LIBS: Lib[] = [
     category: "blocks",
   },
   {
-    slug: "zuris-ui",
-    name: "Zuris UI",
-    url: "https://zurisui.com/",
-    category: "components",
-  },
-  {
     slug: "open-bot-avatar",
     name: "Open Bot Avatar",
     url: "https://dominikscholz.github.io/open-bot-avatar/",
@@ -479,12 +473,6 @@ export const LIBS: Lib[] = [
     name: "Mebius Charts",
     url: "https://www.mebius.design/freebies/charts",
     category: "charts",
-  },
-  {
-    slug: "srcl",
-    name: "SRCL",
-    url: "https://www.sacred.computer/",
-    category: "components",
   },
   {
     slug: "dither-kit",
@@ -613,12 +601,6 @@ export const LIBS: Lib[] = [
     category: "components",
   },
   {
-    slug: "vengeance-ui",
-    name: "Vengeance UI",
-    url: "https://www.vengenceui.com/",
-    category: "components",
-  },
-  {
     slug: "opensource-ui",
     name: "Opensource UI",
     url: "https://opensourceui.in/",
@@ -629,12 +611,6 @@ export const LIBS: Lib[] = [
     name: "loading.dev",
     url: "https://loading.dev/",
     category: "animations",
-  },
-  {
-    slug: "pixel-perfect-ui",
-    name: "Pixel Perfect UI",
-    url: "https://www.pixel-perfect.space/blocks",
-    category: "components",
   },
   {
     slug: "atelier-ui",
@@ -742,12 +718,6 @@ export const LIBS: Lib[] = [
     slug: "designs-here",
     name: "designs.here",
     url: "https://designs.here/",
-    category: "components",
-  },
-  {
-    slug: "watermelon-ui",
-    name: "Watermelon UI",
-    url: "https://ui.watermelon.sh/",
     category: "components",
   },
   {

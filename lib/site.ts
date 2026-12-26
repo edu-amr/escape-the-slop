@@ -1,9 +1,9 @@
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://escape-the-slop.vercel.app"
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://hub.riivo.com.br"
 ).replace(/\/$/, "");
 
-export const SITE_NAME = "Escape the Slop";
-export const REPO_URL = "https://github.com/edu-amr/escape-the-slop";
+export const SITE_NAME = "Front Hub";
+export const REPO_URL = "https://github.com/edu-amr/front-hub";
 export const AUTHOR = { name: "riivo", url: "https://riivo.com.br" };
 
 export const LOCALES = ["pt-br", "en", "fr", "es"] as const;

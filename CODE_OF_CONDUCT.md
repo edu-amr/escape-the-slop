@@ -27,7 +27,7 @@ contribuições que não sigam este código, e podem banir temporária ou perman
 
 ## Como denunciar
 
-Para relatar um problema, abra uma [issue privada de segurança](https://github.com/edu-amr/escape-the-slop/security/advisories/new)
+Para relatar um problema, abra uma [issue privada de segurança](https://github.com/edu-amr/front-hub/security/advisories/new)
 ou entre em contato com os mantenedores pelo site [riivo.com.br](https://riivo.com.br). Toda denúncia será tratada com confidencialidade.
 
 Este código é adaptado do [Contributor Covenant](https://www.contributor-covenant.org/pt-br/version/2/1/code_of_conduct/), versão 2.1.

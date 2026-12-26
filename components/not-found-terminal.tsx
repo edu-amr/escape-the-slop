@@ -120,7 +120,7 @@ export function NotFoundTerminal({ libCount }: { libCount: number }) {
           </h1>
 
           <div className="nf-bsod">
-            <p className="nf-label">ESCAPE THE SLOP</p>
+            <p className="nf-label">FRONT HUB</p>
             <p>
               Ocorreu uma exceção 404 em 0028:C0034B23 no driver CURADORIA.VXD. A página
               que você tentou abrir não existe neste endereço.

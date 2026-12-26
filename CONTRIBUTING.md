@@ -4,15 +4,15 @@ Obrigado por querer ajudar! Este guia explica como contribuir sem surpresas.
 
 ## Antes de começar
 
-- Procure nas [issues](https://github.com/edu-amr/escape-the-slop/issues) se o assunto já existe.
+- Procure nas [issues](https://github.com/edu-amr/front-hub/issues) se o assunto já existe.
 - Para mudanças grandes, abra uma issue antes para conversarmos sobre a ideia.
 - Siga o [Código de Conduta](CODE_OF_CONDUCT.md).
 
 ## Preparar o ambiente
 
 ```bash
-git clone https://github.com/<seu-usuario>/escape-the-slop.git
-cd escape-the-slop
+git clone https://github.com/<seu-usuario>/front-hub.git
+cd front-hub
 npm install      # instala também os hooks do Husky
 npm run dev
 ```

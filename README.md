@@ -1,13 +1,13 @@
 <div align="center">
 
-# Escape the Slop
+# Front Hub
 
 **Tudo que você precisa para um front-end que não parece feito por IA.**
 
 Uma curadoria aberta de bibliotecas de componentes, blocos, animações, gráficos, ícones e ilustrações
 com personalidade, sem gradiente roxo e sem card igual a todos os outros.
 
-[Ver o site](https://escape-the-slop.vercel.app) · [Sugerir uma biblioteca](https://github.com/edu-amr/escape-the-slop/issues/new?template=nova-biblioteca.yml) · [Contribuir](CONTRIBUTING.md)
+[Ver o site](https://hub.riivo.com.br) · [Sugerir uma biblioteca](https://github.com/edu-amr/front-hub/issues/new?template=nova-biblioteca.yml) · [Contribuir](CONTRIBUTING.md)
 
 by [riivo](https://riivo.com.br) · Licença [MIT](LICENSE)
 
@@ -18,7 +18,7 @@ by [riivo](https://riivo.com.br) · Licença [MIT](LICENSE)
 ## Sobre
 
 Quase todo projeto novo acaba com a mesma cara: cards arredondados, gradientes roxos e a mesma paleta.
-O **Escape the Slop** reúne bibliotecas que têm identidade própria, cada uma com uma prévia do site,
+O **Front Hub** reúne bibliotecas que têm identidade própria, cada uma com uma prévia do site,
 para você achar rápido uma alternativa diferente.
 
 - Busca por nome e filtro por categoria (componentes, blocos, animações, gráficos, ícones e recursos).
@@ -42,8 +42,8 @@ para você achar rápido uma alternativa diferente.
 Requisitos: **Node.js 20.9 ou superior** (veja `.nvmrc`) e npm.
 
 ```bash
-git clone https://github.com/edu-amr/escape-the-slop.git
-cd escape-the-slop
+git clone https://github.com/edu-amr/front-hub.git
+cd front-hub
 npm install
 npm run dev
 ```
@@ -54,7 +54,7 @@ Abra <http://localhost:3000>.
 
 | Variável               | Para quê                                                              | Padrão                               |
 | ---------------------- | --------------------------------------------------------------------- | ------------------------------------ |
-| `NEXT_PUBLIC_SITE_URL` | URL pública do site (canonical, sitemap, Open Graph, `llms.txt`, SEO) | `https://escape-the-slop.vercel.app` |
+| `NEXT_PUBLIC_SITE_URL` | URL pública do site (canonical, sitemap, Open Graph, `llms.txt`, SEO) | `https://hub.riivo.com.br` |
 
 Copie `.env.example` para `.env.local` para desenvolver. Na Vercel, defina a variável em Settings → Environment Variables com o domínio real (a barra final é ignorada).
 

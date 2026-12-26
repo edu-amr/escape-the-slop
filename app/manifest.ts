@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Escape the Slop",
-    short_name: "Escape the Slop",
+    name: "Front Hub",
+    short_name: "Front Hub",
     description: "UI libraries with personality. Zero AI look.",
     lang: "pt-BR",
     categories: ["developer", "design", "productivity"],

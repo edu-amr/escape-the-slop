@@ -187,12 +187,6 @@ export const LIBS: Lib[] = [
     category: "animations",
   },
   {
-    slug: "tremor",
-    name: "Tremor",
-    url: "https://tremor.so/",
-    category: "charts",
-  },
-  {
     slug: "beautiful-ui",
     name: "Beautiful UI",
     url: "https://www.beautifului.dev/",
@@ -244,12 +238,6 @@ export const LIBS: Lib[] = [
     slug: "align-ui",
     name: "Align UI",
     url: "https://www.alignui.com/docs/",
-    category: "components",
-  },
-  {
-    slug: "kibo-ui",
-    name: "Kibo UI",
-    url: "https://www.kibo-ui.com/",
     category: "components",
   },
   {
@@ -493,18 +481,6 @@ export const LIBS: Lib[] = [
     category: "components",
   },
   {
-    slug: "paceui",
-    name: "PaceUI",
-    url: "https://paceui.com/",
-    category: "blocks",
-  },
-  {
-    slug: "spell-ui",
-    name: "Spell UI",
-    url: "https://spell.sh/",
-    category: "components",
-  },
-  {
     slug: "nexvyn-ui",
     name: "Nexvyn UI",
     url: "https://ui.nexvyn.dev/components",
@@ -532,12 +508,6 @@ export const LIBS: Lib[] = [
     slug: "wensity-ui",
     name: "Wensity UI",
     url: "https://ui.wensity.com/",
-    category: "components",
-  },
-  {
-    slug: "opensource-ui",
-    name: "Opensource UI",
-    url: "https://opensourceui.in/",
     category: "components",
   },
   {
@@ -647,13 +617,6 @@ export const LIBS: Lib[] = [
     name: "MotionSites",
     url: "https://motionsites.ai/",
     category: "blocks",
-  },
-  {
-    slug: "animate-ui",
-    name: "Animate UI",
-    url: "https://animate-ui.com/",
-    category: "animations",
-    wait: 7000,
   },
   {
     slug: "breeze-ui",

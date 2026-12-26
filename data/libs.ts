@@ -331,12 +331,6 @@ export const LIBS: Lib[] = [
     category: "charts",
   },
   {
-    slug: "efferd",
-    name: "Efferd",
-    url: "https://efferd.com/blocks",
-    category: "blocks",
-  },
-  {
     slug: "ruixen",
     name: "Ruixen UI",
     url: "https://ruixen.com/",
@@ -451,12 +445,6 @@ export const LIBS: Lib[] = [
     category: "resources",
   },
   {
-    slug: "bklit-tanstack-charts",
-    name: "Bklit TanStack Charts",
-    url: "https://bklit-tanstack-charts-migration.vercel.app/",
-    category: "charts",
-  },
-  {
     slug: "mebius-charts",
     name: "Mebius Charts",
     url: "https://www.mebius.design/freebies/charts",
@@ -478,18 +466,6 @@ export const LIBS: Lib[] = [
     slug: "gooey",
     name: "Gooey",
     url: "https://libraries.dev/gooey",
-    category: "animations",
-  },
-  {
-    slug: "taste-skill",
-    name: "Taste Skill",
-    url: "https://www.tasteskill.dev/",
-    category: "resources",
-  },
-  {
-    slug: "loaders-wtf",
-    name: "loaders.wtf",
-    url: "https://www.loaders.wtf/",
     category: "animations",
   },
   {
@@ -643,12 +619,6 @@ export const LIBS: Lib[] = [
     category: "resources",
   },
   {
-    slug: "torph",
-    name: "Torph",
-    url: "https://torph.lochie.me/",
-    category: "animations",
-  },
-  {
     slug: "iconly",
     name: "Iconly",
     url: "https://iconly.design/",
@@ -728,12 +698,6 @@ export const LIBS: Lib[] = [
     category: "blocks",
   },
   {
-    slug: "interfaces",
-    name: "Interfaces",
-    url: "https://interfaces.dev/",
-    category: "resources",
-  },
-  {
     slug: "devsloka-ui",
     name: "Devsloka UI",
     url: "https://ui.devsloka.in/components",
@@ -744,12 +708,6 @@ export const LIBS: Lib[] = [
     name: "Planes",
     url: "https://useplanes.com/",
     category: "animations",
-  },
-  {
-    slug: "jakub-details",
-    name: "Details that make interfaces feel better",
-    url: "https://jakub.kr/writing/details-that-make-interfaces-feel-better",
-    category: "resources",
   },
   {
     slug: "temlis",

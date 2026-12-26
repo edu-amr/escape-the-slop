@@ -40,7 +40,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
   "pt-br": {
     by: "by",
     language: "Idioma",
-    title: "Escape the Slop",
+    title: "Front Hub",
     lede: "Tudo que você precisa para um front-end que não parece feito por IA. Componentes, animações, ícones, ilustrações e mais: bibliotecas com personalidade, sem gradiente roxo e sem card igual a todos os outros.",
     kicker: "recursos curados",
     explore: "Explorar bibliotecas",
@@ -81,7 +81,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       subtitle: "Bibliotecas de UI para React e Tailwind com personalidade.",
     },
     seo: {
-      title: "Escape the Slop — Bibliotecas de UI sem cara de IA",
+      title: "Front Hub — Bibliotecas de UI sem cara de IA",
       description:
         "Curadoria de bibliotecas de UI para React e Tailwind. Encontre componentes, ícones e animações com personalidade para fugir do visual genérico de IA.",
       keywords: [
@@ -98,7 +98,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
   en: {
     by: "by",
     language: "Language",
-    title: "Escape the Slop",
+    title: "Front Hub",
     lede: "Everything you need for a front-end that doesn't look made by AI. Components, animations, icons, illustrations and more: libraries with personality, no purple gradients and no cookie-cutter cards.",
     kicker: "curated resources",
     explore: "Explore libraries",
@@ -139,7 +139,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       subtitle: "React and Tailwind UI libraries without the generic AI look.",
     },
     seo: {
-      title: "Escape the Slop — React and Tailwind UI with personality",
+      title: "Front Hub — React and Tailwind UI with personality",
       description:
         "Explore a curated selection of UI libraries for React and Tailwind. Find components, icons and animations with personality, free of the generic AI look.",
       keywords: [
@@ -156,7 +156,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
   fr: {
     by: "by",
     language: "Langue",
-    title: "Escape the Slop",
+    title: "Front Hub",
     lede: "Tout ce qu'il faut pour un front-end qui n'a pas l'air fait par l'IA. Composants, animations, icônes, illustrations et plus : des bibliothèques pleines de personnalité, sans dégradé violet et sans carte identique aux autres.",
     kicker: "ressources choisies",
     explore: "Explorer les bibliothèques",
@@ -197,7 +197,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       subtitle: "Des bibliothèques React et Tailwind sans le style générique de l’IA.",
     },
     seo: {
-      title: "Escape the Slop — Des bibliothèques UI de caractère",
+      title: "Front Hub — Des bibliothèques UI de caractère",
       description:
         "Découvrez une sélection de bibliothèques UI pour React et Tailwind. Des composants, icônes et animations de caractère, loin du style générique de l’IA.",
       keywords: [
@@ -214,7 +214,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
   es: {
     by: "by",
     language: "Idioma",
-    title: "Escape the Slop",
+    title: "Front Hub",
     lede: "Todo lo que necesitas para un front-end que no parece hecho por IA. Componentes, animaciones, iconos, ilustraciones y más: bibliotecas con personalidad, sin degradados morados y sin tarjetas iguales a todas las demás.",
     kicker: "recursos curados",
     explore: "Explorar bibliotecas",
@@ -256,7 +256,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         "Bibliotecas de UI para React y Tailwind sin el estilo genérico de la IA.",
     },
     seo: {
-      title: "Escape the Slop — Bibliotecas de UI con personalidad",
+      title: "Front Hub — Bibliotecas de UI con personalidad",
       description:
         "Explora una selección de bibliotecas de UI para React y Tailwind. Componentes, iconos y animaciones con personalidad, sin el estilo genérico de la IA.",
       keywords: [

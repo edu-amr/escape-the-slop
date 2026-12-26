@@ -1,5 +1,5 @@
 {
-  "name": "escape-the-slop",
+  "name": "front-hub",
   "version": "0.1.0",
   "private": true,
   "description": "Curadoria de bibliotecas de UI, ícones e ilustrações com personalidade, para fugir do visual genérico de IA.",
@@ -10,12 +10,12 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/edu-amr/escape-the-slop.git"
+    "url": "git+https://github.com/edu-amr/front-hub.git"
   },
   "bugs": {
-    "url": "https://github.com/edu-amr/escape-the-slop/issues"
+    "url": "https://github.com/edu-amr/front-hub/issues"
   },
-  "homepage": "https://github.com/edu-amr/escape-the-slop#readme",
+  "homepage": "https://github.com/edu-amr/front-hub#readme",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

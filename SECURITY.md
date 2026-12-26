@@ -7,7 +7,7 @@ Damos suporte à versão mais recente da branch `main`.
 ## Como relatar uma vulnerabilidade
 
 **Não abra uma issue pública.** Use o
-[relato privado de vulnerabilidades do GitHub](https://github.com/edu-amr/escape-the-slop/security/advisories/new)
+[relato privado de vulnerabilidades do GitHub](https://github.com/edu-amr/front-hub/security/advisories/new)
 e descreva o problema, como reproduzir e o impacto que você enxerga.
 
 Respondemos em até 7 dias e mantemos você informado até a correção.

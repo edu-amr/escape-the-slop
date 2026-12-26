@@ -1,5 +1,5 @@
 blank_issues_enabled: false
 contact_links:
   - name: Vulnerabilidade de segurança
-    url: https://github.com/edu-amr/escape-the-slop/security/advisories/new
+    url: https://github.com/edu-amr/front-hub/security/advisories/new
     about: Relate de forma privada, sem abrir uma issue pública.

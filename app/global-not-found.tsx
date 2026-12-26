@@ -8,7 +8,7 @@ import { LIBS } from "@/data/libs";
 import { fontVariables } from "./fonts";
 
 export const metadata: Metadata = {
-  title: "Página não encontrada — Escape the Slop",
+  title: "Página não encontrada — Front Hub",
   description: "A página que você procura não existe.",
   robots: { index: false, follow: false },
 };

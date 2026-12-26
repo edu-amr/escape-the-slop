@@ -6,7 +6,7 @@ import { isLocale, LOCALES } from "@/lib/site";
 
 export const size = OG_SIZE;
 export const contentType = "image/png";
-export const alt = "Escape the Slop";
+export const alt = "Front Hub";
 
 export function generateStaticParams() {
   return LOCALES.map((lang) => ({ lang }));

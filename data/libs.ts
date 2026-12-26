@@ -48,24 +48,6 @@ export const LIBS: Lib[] = [
     category: "components",
   },
   {
-    slug: "23rd",
-    name: "23rd",
-    url: "https://www.23rd.dev/",
-    category: "components",
-  },
-  {
-    slug: "beui",
-    name: "BeUI",
-    url: "https://beui.dev/",
-    category: "components",
-  },
-  {
-    slug: "transitions",
-    name: "Transitions",
-    url: "https://transitions.dev/",
-    category: "animations",
-  },
-  {
     slug: "evilcharts",
     name: "Evil Charts",
     url: "https://evilcharts.com/",

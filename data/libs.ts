@@ -559,12 +559,6 @@ export const LIBS: Lib[] = [
     category: "blocks",
   },
   {
-    slug: "craft-noise",
-    name: "Craft Noise",
-    url: "https://craft.gustavofior.com/noise",
-    category: "resources",
-  },
-  {
     slug: "craftwork",
     name: "Craftwork",
     url: "https://craftwork.design/components",
